@@ -85,7 +85,7 @@ Voir [Procédure de déploiement, Annexe E](procedure-deploiement.html#annexe-e-
 
 ## ❌ Hors périmètre MVC
 
-IRM (Insider Risk Management), Endpoint DLP, eDiscovery Premium, Communication Compliance, DSPM for AI, Power Platform Managed Environments, gouvernance Copilot. Ces fonctionnalités sont couvertes dans le [guide Copilot Governance]({{ '/copilot-governance/' | relative_url }}).
+IRM (Insider Risk Management), Endpoint DLP, eDiscovery Premium, Communication Compliance, Power Platform Managed Environments. La gouvernance de Microsoft 365 Copilot (plan de correction DSPM, DLP pour Copilot, audit et conservation des interactions) est traitée dans le [guide Copilot Governance]({{ '/copilot-governance/' | relative_url }}).
 
 ---
 

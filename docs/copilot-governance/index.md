@@ -1,6 +1,6 @@
 ---
 title: "Guide MVC Copilot Governance (nLPD Suisse) | DoIt4Everyone"
-description: "Guide MVC Copilot Governance pour PME suisses, DLP Copilot, DSPM for AI, revue AI. Conformité nLPD."
+description: "Guide MVC Copilot Governance pour PME suisses : plan de correction DSPM, DLP pour Microsoft 365 Copilot, audit et conservation des interactions. Conformité nLPD."
 lang: fr
 ---
 <style>
@@ -26,24 +26,48 @@ lang: fr
 > [← Retour au bundle MVC nLPD](../)
 
 <h1>Guide MVC : Copilot Governance</h1>
-<h2>DLP Copilot · DSPM for AI · Revue AI · Version 1.0</h2>
+<h2>Plan de correction DSPM · DLP Copilot · Audit · Version 1.0</h2>
 
-**Statut : v1.0, en cours de production**
+Ce guide encadre l'usage de Microsoft 365 Copilot dans une PME de 5 à 25 utilisateurs, dans le périmètre **Business Premium + Purview Suite + Microsoft 365 Copilot**. Il vise le minimum utile : deux stratégies créées depuis le plan de correction proposé par Microsoft, activées après une période de simulation, puis l'audit et la conservation des interactions. Il s'appuie sur l'étiquette `2 - Confidentiel` et le type d'informations `AVS Suisse` du [guide Purview](../purview/index.html).
 
-Ce guide est en cours de production. La version .docx est disponible en téléchargement.
+---
+
+## 📄 Document de ce guide
+
+| Document | Destinataire | Objet |
+|----------|-------------|-------|
+| [Procédure de déploiement](procedure-deploiement.html) | Consultant / MSP | Mise en place en 1 à 2 heures, plus 2 à 4 semaines de simulation |
+
+---
+
+## 🧩 Mesures couvertes
+
+| Mesure | Ce que ça apporte |
+|--------|-------------------|
+| Requêtes sensibles bloquées | Copilot refuse de traiter une requête qui contient un numéro AVS ou un IBAN |
+| Contenus étiquetés exclus | Copilot n'utilise pas les documents et e-mails étiquetés `2 - Confidentiel`, dans Word comme dans Copilot Chat |
+| Audit | Les interactions Copilot sont tracées (sans le texte des requêtes) |
+| Conservation 1 an | Requêtes et réponses conservées 1 an pour une enquête interne, puis supprimées |
+| Revue périodique | Contrôle des stratégies et des alertes DLP |
+
+Tests T1 à T3 (blocage des requêtes, exclusion des contenus étiquetés, audit) validés sur un tenant de test.
+
+---
+
+## 🇨🇭 Conformité nLPD
+
+| Article | Mesure |
+|---------|--------|
+| Art. 6 al. 4 | Conservation limitée à 1 an des interactions Copilot |
+| Art. 8 | DLP sur les requêtes et les contenus étiquetés, audit des interactions |
+| Art. 24 | Alertes DLP et audit qui facilitent la détection et la documentation d'un incident |
 
 ---
 
 ## 📥 Téléchargements
 
-- [Version Word (.docx)]({{ '/downloads/docx/MVC-nLPD_04-Copilot-Governance_v1.0.docx' | relative_url }})
-- [Version PDF]({{ '/downloads/pdf/MVC-nLPD_04-Copilot-Governance_v1.0.pdf' | relative_url }})
-
----
-
-## Contenu
-
-> Le contenu détaillé de ce guide sera mis en ligne prochainement.
+- [Version Word (.docx)]({{ '/downloads/docx/MVC-nLPD_04-Copilot-Governance_Procedure_v1.0.docx' | relative_url }})
+- [Version PDF]({{ '/downloads/pdf/MVC-nLPD_04-Copilot-Governance_Procedure_v1.0.pdf' | relative_url }})
 
 ---
 

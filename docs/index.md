@@ -39,9 +39,9 @@ Ce bundle change ça. Il est conçu pour **Microsoft 365 Business Premium + Purv
 | # | Guide | Objet principal | Portail | Statut |
 |---|-------|-----------------|---------|--------|
 | 1 | [Microsoft Purview](purview/index.html) | Classification, étiquetage, DLP, rétention | `purview.microsoft.com` | v1.4, publié |
-| 2 | [Entra ID P1](entra-id-p1/index.html) | Accès conditionnel, MFA, SSPR, break-glass (Parties 0 à 3 = étape 0, avant Purview) | `entra.microsoft.com` | v3.7 |
-| 3 | [Intune + Defender for Business](intune-defender/index.html) | Conformité des appareils, durcissement ASR | `intune.microsoft.com` | v3.11, libellés relevés sur le portail, validation terrain en cours |
-| 4 | [Copilot Governance](copilot-governance/index.html) | Gouvernance Copilot, DSPM for AI (dashboard), DLP-Protection-Copilot | `purview.microsoft.com` | v1.0 |
+| 2 | [Entra ID P1](entra-id-p1/index.html) | Accès conditionnel, MFA, SSPR, break-glass (Parties 0 à 3 = étape 0, avant Purview) | `entra.microsoft.com` | v3.7, publié |
+| 3 | [Intune + Defender for Business](intune-defender/index.html) | Conformité des appareils, durcissement ASR | `intune.microsoft.com` | v3.11, publié, validation terrain en cours |
+| 4 | [Copilot Governance](copilot-governance/index.html) | Plan de correction DSPM, DLP pour Copilot (requêtes et contenus étiquetés), audit et conservation des interactions | `purview.microsoft.com` | v1.0, publié |
 
 ---
 
@@ -63,7 +63,7 @@ Documents techniques autonomes publiés en complément du bundle, couvrant des v
 | 1 | Purview : Classification + DLP + Rétention | 4–6 h |
 | 2 | Entra ID P1, Parties 4 à 10 : suite de l'accès conditionnel + SSPR | 1 h à 1 h 30 |
 | 3 | Intune + Defender : Conformité appareils + ASR | 4–5 h |
-| 4 | Copilot Governance : Gouvernance IA | 2–3 h |
+| 4 | Copilot Governance : plan de correction DSPM, audit, conservation | 1 à 2 h, puis 2 à 4 semaines de simulation |
 
 > Les durées sont du temps de travail technique. Les périodes en mode Rapport (7 à 14 jours selon la politique d'accès conditionnel) sont du temps calendaire à prévoir dans le planning du client.
 
@@ -75,6 +75,7 @@ Documents techniques autonomes publiés en complément du bundle, couvrant des v
 |---------|--------|
 | Microsoft 365 Business Premium | Oui |
 | Microsoft Purview Suite for Microsoft 365 Business Premium (add-on) | Oui. Prix : voir la page officielle Microsoft Suisse et le revendeur, les tarifs évoluent |
+| Microsoft 365 Copilot | Uniquement pour le guide Copilot Governance, sur les utilisateurs concernés |
 
 Aucune licence E3 ou E5 n'est requise. Les fonctionnalités hors périmètre sont signalées explicitement dans chaque guide. Pour aller plus loin sur la gouvernance IA (blocage Shadow AI, Insider Risk Management, Endpoint DLP, DSPM with policies), ces fonctionnalités requièrent l'add-on **Defender and Purview Suites** et sont documentées dans le [Guide Shadow AI Microsoft 365](https://doit4everyone.github.io/shadow-ai-governance-microsoft-365-nLPD/).
 
@@ -101,7 +102,7 @@ Les noms de groupes de sécurité et de stratégies d'accès conditionnel sont *
 
 | Article | Exigence | Mesure MVC |
 |---------|----------|------------|
-| Art. 8 | Mesures techniques et organisationnelles | Chiffrement RMS, DLP, MFA, conformité appareils |
+| Art. 8 | Mesures techniques et organisationnelles | Chiffrement RMS, DLP (y compris pour Copilot), MFA, conformité appareils |
 | Art. 12 | Registre des activités de traitement (modèle à utiliser lorsque légalement requis ou adopté volontairement ; les entreprises de moins de 250 collaborateurs bénéficient d'une exception, sous réserve notamment du traitement à grande échelle de données sensibles ou du profilage à risque élevé) | Modèle pré-rempli, Annexe H du guide Purview |
 | Art. 24 | Annonce des violations de la sécurité des données | Journaux d'audit et alertes qui facilitent la détection et la documentation d'un incident ; l'annonce au PFPDT reste une démarche organisationnelle |
 
