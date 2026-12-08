@@ -26,14 +26,14 @@ lang: fr
 > [← Retour au guide Purview](../)
 
 <h1>Procédure de déploiement MVC : Microsoft Purview</h1>
-<h2>Guide consultant · Version 1.3 · Durée : 4 à 6 heures</h2>
+<h2>Guide consultant · Version 1.4 · Durée : 4 à 6 heures</h2>
 
 | Champ | Valeur |
 |-------|--------|
 | Licence | Microsoft 365 Business Premium + Suite Microsoft Purview pour Microsoft 365 Business Premium (module complémentaire) |
 | Tenant | `[tenant].onmicrosoft.com` : à remplacer |
 | Client | `[Nom du client]` : à remplacer |
-| Version | 1.3, novembre 2026 (libellés relevés dans le portail Purview le 21.11.2026) |
+| Version | 1.4, décembre 2026 (libellés relevés dans le portail Purview le 21.11.2026 ; niveau d'autorisation et accès hors connexion revus le 08.12.2026) |
 
 ---
 
@@ -299,12 +299,20 @@ Détecte les données médicales RH (arrêts maladie, certificats, incapacité d
 | 2 | Détails de l'étiquette | Nom et Afficher le nom : `2 - Confidentiel` \| Description pour les utilisateurs : Données personnelles sensibles (AVS, salaires, médical, contrats), usage interne. Pour un envoi externe, choisissez 3 - Confidentiel-Externe. \| Couleur d'étiquette : Bordeaux → Suivant |
 | 3 | Portée | Gardez cochés : Fichiers et autres ressources de données, Courriers, Réunions. **Décochez Groupes et sites** → Suivant |
 | 4 | Éléments | Cochez **Contrôler l'accès** et **Appliquer le marquage de contenu** → Suivant |
-| 5 | Contrôle de l'accès | Configurer les paramètres de contrôle d'accès \| Attribuer des autorisations maintenant \| Expiration de l'accès de l'utilisateur au contenu : Jamais \| Autoriser l'accès hors connexion : **Uniquement pendant un nombre de jours défini** → saisissez `30` \| Attribuer des autorisations → Ajouter des utilisateurs ou des groupes : `GRP-Confidentiel-Purview` et `admin@[domaine]` uniquement. **N'ajoutez pas** « Ajouter tout utilisateur authentifié » (voir l'avertissement ci-dessous) \| Choisir les autorisations : **Éditeur** → Enregistrer |
+| 5 | Contrôle de l'accès | Configurer les paramètres de contrôle d'accès \| Attribuer des autorisations maintenant \| Expiration de l'accès de l'utilisateur au contenu : Jamais \| Autoriser l'accès hors connexion : **Uniquement pendant un nombre de jours défini** → saisissez `7` \| Attribuer des autorisations → Ajouter des utilisateurs ou des groupes : `GRP-Confidentiel-Purview` et `admin@[domaine]` uniquement. **N'ajoutez pas** « Ajouter tout utilisateur authentifié » (voir l'avertissement ci-dessous) \| Choisir les autorisations : **Propriétaire** (affiché « Co-Owner » dans le résumé) → Enregistrer |
 | 6 | Marquage de contenu | Activez l'interrupteur « Marquage de contenu » → Ajouter un filigrane → Personnaliser le texte : CONFIDENTIEL, taille 40, couleur Rouge, disposition Diagonal \| Ajouter un en-tête : CONFIDENTIEL, Usage interne uniquement \| Ajouter un pied de page : Document protégé nLPD, Ne pas diffuser → Suivant |
 | 7 | Étiquetage automatique des fichiers et des courriers | Activez l'interrupteur → Ajouter une condition → **Le contenu inclut** \| Nom du groupe : `Donnees-Sensibles` \| Opérateur de groupe : N'importe lequel de ces éléments \| Ajouter → Types d'infos confidentielles : AVS Suisse (Confiance moyenne, 1 instance) + Swiss Social Security Number AHV (Confiance élevée, 1 instance) + Medical-RH-Suisse (Confiance moyenne, 2 instances) \| Lorsque le contenu correspond à ces conditions : **Appliquer automatiquement l'étiquette** → Suivant |
 | 8 | Groupes et sites | Page sans objet (portée décochée) → Suivant |
 | 9 | Terminer | Créer une étiquette → écran « Étapes suivantes » : cochez **Ne créez pas encore de stratégie** (Publier l'étiquette est présélectionné) → Terminé. |
 | ⚠️ | Propagation | Attendez 15 à 30 minutes avant de configurer la DLP et l'auto-labelling service. |
+
+> **ℹ️ INFO : Pourquoi 7 jours hors connexion**
+> Ce réglage fixe la durée de la licence d'utilisation qu'une personne reçoit en ouvrant le document. Pendant cette durée, elle peut le rouvrir sans connexion, sans nouvelle vérification : un retrait du groupe ou une révocation ne s'applique à elle qu'à l'expiration de cette licence. Microsoft recommande 7 jours pour les données métier sensibles, et « Jamais » pour les données très sensibles. « Jamais » empêche d'ouvrir un document sans connexion (déplacement, panne réseau), ce qui est rarement tenable dans une PME. 30 jours est la valeur par défaut, pas une recommandation. Source : [Microsoft Learn, chiffrement des étiquettes de confidentialité](https://learn.microsoft.com/purview/encryption-sensitivity-labels).
+
+> **⚠️ ATTENTION : Pourquoi Propriétaire et pas Éditeur**
+> Avant un envoi externe, l'employé remplace l'étiquette 2 par l'étiquette 3 : il retire le chiffrement de l'étiquette 2 et en applique un autre. Selon Microsoft, le niveau Éditeur ne comprend ni « Modifier les droits » ni « Contrôle total », et le droit « Exporter » n'est pas inclus dans le niveau Éditeur du portail Purview ; seul le niveau Propriétaire inclut « Contrôle total », qui permet de retirer le chiffrement et de rechiffrer un document. Source : [Microsoft Learn, droits d'utilisation Rights Management](https://learn.microsoft.com/purview/rights-management-usage-rights). Testé sur le terrain le 08.12.2026 avec le guide complet : un employé en Éditeur, qui n'est pas l'auteur du document, obtient « Vous n'êtes pas autorisé à appliquer l'étiquette sélectionnée à ce fichier » ; en Propriétaire, le même changement fonctionne. L'auteur du document garde tous les droits quel que soit le niveau : un test fait avec son compte ne révèle pas le problème.
+>
+> **Contrepartie :** chaque membre de `GRP-Confidentiel-Purview` peut retirer la protection d'un document et en modifier les droits. **Mesures compensatoires :** justification obligatoire au déclassement (section 2.3), enregistrée dans l'audit ; règle DLP fondée sur le contenu, qui agit aussi sur un document sans étiquette ; revue des changements d'étiquette lors de la vérification mensuelle.
 
 > **⚠️ ATTENTION : Deux mécanismes d'auto-labelling distincts**
 > L'étape 7 configure l'auto-labelling **côté client** (ouverture dans Word ou Outlook). Les fichiers déjà présents dans SharePoint ne sont pas couverts. La section 2.4 configure l'auto-labelling **côté service**. Les deux mécanismes sont complémentaires.
@@ -328,7 +336,7 @@ Même assistant que l'étiquette 2 (écrans détaillés ci-dessus), avec les dif
 | 2 | Détails de l'étiquette | Nom et Afficher le nom : `3 - Confidentiel-Externe` \| Description pour les utilisateurs : Données sensibles à transmettre par e-mail à un destinataire externe. \| Couleur d'étiquette : Orange → Suivant |
 | 3 | Portée | Comme l'étiquette 2 : **décochez Groupes et sites** → Suivant |
 | 4 | Éléments | Cochez **Contrôler l'accès** et **Appliquer le marquage de contenu** → Suivant |
-| 5 | Contrôle de l'accès | Mêmes réglages que l'étiquette 2 (Jamais, 30 jours, `GRP-Confidentiel-Purview` et `admin@[domaine]`, **Éditeur**), plus **Ajouter tout utilisateur authentifié** → Enregistrer |
+| 5 | Contrôle de l'accès | Mêmes réglages que l'étiquette 2 (Jamais, 7 jours, `GRP-Confidentiel-Purview` et `admin@[domaine]` en **Propriétaire**, nécessaire aussi pour revenir de 3 à 2), puis une seconde attribution : **Ajouter tout utilisateur authentifié** avec le niveau **Éditeur**, jamais Propriétaire (un destinataire externe pourrait sinon retirer la protection) → Enregistrer |
 | 6 | Marquage de contenu | Ajouter un en-tête : CONFIDENTIEL, Transmission externe autorisée \| Ajouter un pied de page : Document protégé nLPD, Ne pas diffuser → Suivant |
 | 7 | Étiquetage automatique des fichiers et des courriers | **Laissez l'interrupteur désactivé** : cette étiquette est toujours choisie volontairement par l'utilisateur → Suivant |
 | 8 | Groupes et sites | Page sans objet → Suivant |
@@ -338,7 +346,9 @@ Même assistant que l'étiquette 2 (écrans détaillés ci-dessus), avec les dif
 > Selon la documentation Microsoft : le code à usage unique et les fournisseurs sociaux (Google) ne fonctionnent que pour les **e-mails et invitations** via Exchange Online. Pour un **document** chiffré joint ou transmis, le destinataire doit disposer d'un compte Microsoft (compte professionnel ou compte Microsoft personnel) ouvert avec les applications Office ou la visionneuse Purview Information Protection. Informez le client de cette friction avant la mise en production.
 
 > **⚠️ ATTENTION : Avant chaque envoi externe**
-> Un document étiqueté automatiquement `2 - Confidentiel` ne s'ouvrira pas chez un destinataire externe. Avant l'envoi, l'utilisateur change l'étiquette en `3 - Confidentiel-Externe` (ruban Sensibilité). Créée avant l'étiquette 2, l'étiquette 3 a une priorité plus basse : le changement est un déclassement et affiche la fenêtre « Justification requise » (« Votre organisation demande une justification pour modifier cette étiquette. »). C'est voulu : ouvrir un document interne à l'extérieur est le moment où une trace a le plus de valeur. Le passage inverse, de 3 à 2, se fait sans justification (comportement vérifié sur le lab le 23.11.2026).
+> Un document étiqueté automatiquement `2 - Confidentiel` ne s'ouvrira pas chez un destinataire externe. Avant l'envoi, l'utilisateur change l'étiquette en `3 - Confidentiel-Externe` (ruban Sensibilité). Créée avant l'étiquette 2, l'étiquette 3 a une priorité plus basse : le changement est un déclassement et affiche la fenêtre « Justification requise » (« Votre organisation demande une justification pour modifier cette étiquette. »). C'est voulu : ouvrir un document interne à l'extérieur est le moment où une trace a le plus de valeur. Le passage inverse, de 3 à 2, se fait sans justification (comportement vérifié sur le lab le 23.11.2026). Un employé qui n'est pas l'auteur du document ne peut faire ce changement qu'avec le niveau Propriétaire (encadré « Pourquoi Propriétaire et pas Éditeur »).
+>
+> Le même geste vaut pour un **e-mail** : un message dont le corps contient un numéro AVS reçoit automatiquement l'étiquette 2 et ne s'ouvre pas chez le destinataire externe (voir Partie 3).
 
 ### 2.3 Publier les étiquettes
 
@@ -412,6 +422,9 @@ Disable-AipServiceSuperUserFeature
 
 > **⚠️ ATTENTION : Prérequis**
 > Les SIT (section 2.1) doivent être créés et propagés (30 minutes) avant de créer cette politique.
+
+> **⚠️ ATTENTION : Un e-mail contenant un numéro AVS part chiffré**
+> L'étiquette 2 s'applique automatiquement aux courriers (section 2.2, étape 7), et la stratégie `Auto-Label-Confidentiel` couvre le courrier Exchange (section 2.4). Un e-mail dont le corps contient un numéro AVS reçoit donc l'étiquette 2, réservée à l'interne. Testé sur le terrain le 08.12.2026 avec le guide complet et une étiquette équivalente : le destinataire externe reçoit « Lire le message », puis le portail de chiffrement Microsoft affiche « Sorry, we can't display your message right now ». Le remplacement DLP avec justification ne lève pas le chiffrement. Pour un envoi externe légitime, l'employé passe aussi l'e-mail en `3 - Confidentiel-Externe` (bouton Sensibilité dans Outlook, avec justification). À vérifier sur le lab avant la remise : l'ouverture de l'e-mail étiqueté 3 par un destinataire sans compte Microsoft (code à usage unique), et l'absence de réétiquetage en 2 par la stratégie côté service.
 
 ### 3.1 Créer la politique DLP-PME-Surveillance
 
@@ -537,7 +550,7 @@ Get-AdminAuditLogConfig | FL UnifiedAuditLogIngestionEnabled
 
 ### Test 2 : Étiquettes visibles dans Word
 
-Ouvrez Word sur un PC utilisateur. Ruban → **Sensibilité**. Les 3 étiquettes doivent être présentes. Si absent : propagation jusqu'à 24 heures. Appliquez `2 - Confidentiel` à un document, puis changez-la en `3 - Confidentiel-Externe` : la fenêtre « Justification requise » s'affiche (« Votre organisation demande une justification pour modifier cette étiquette. ») avec trois choix : L'étiquette précédente ne s'applique plus, L'étiquette précédente était incorrecte, Autres (expliquer). Revenez à `2 - Confidentiel` : aucune justification n'est demandée.
+Ouvrez Word sur un PC utilisateur. Ruban → **Sensibilité**. Les 3 étiquettes doivent être présentes. Si absent : propagation jusqu'à 24 heures. Avec un premier compte, appliquez `2 - Confidentiel` à un document et enregistrez-le dans SharePoint. Ouvrez-le ensuite avec un **second compte** membre de `GRP-Confidentiel-Purview`, qui n'est pas l'auteur du document, et changez l'étiquette en `3 - Confidentiel-Externe` : la fenêtre « Justification requise » s'affiche (« Votre organisation demande une justification pour modifier cette étiquette. ») avec trois choix : L'étiquette précédente ne s'applique plus, L'étiquette précédente était incorrecte, Autres (expliquer). Après la justification, l'étiquette 3 doit s'appliquer. Si Word répond « Vous n'êtes pas autorisé à appliquer l'étiquette sélectionnée à ce fichier », le niveau Propriétaire n'est pas en place (section 2.2, étape 5). Revenez à `2 - Confidentiel` : aucune justification n'est demandée.
 
 ### Test 3 : Détection automatique (auto-labelling client)
 
@@ -545,7 +558,7 @@ Dans Word, tapez `756.1234.5678.94` accompagné d'un mot-clé de l'Annexe C (par
 
 ### Test 4 : Avertissement DLP
 
-Envoyez par email à une adresse externe un document contenant `756.1234.5678.94`. Le conseil de stratégie doit apparaître dans Outlook avant l'envoi. En mode simulation, il ne s'affiche que si la case **Afficher les conseils de stratégie en mode simulation** est restée cochée (section 3.1, étape 8). Le comportement des conseils de stratégie varie selon la version d'Outlook.
+Envoyez par email à une adresse externe un document contenant `756.1234.5678.94`. Le conseil de stratégie doit apparaître dans Outlook avant l'envoi. Faites aussi l'essai avec le numéro dans le corps du message : l'e-mail doit recevoir l'étiquette `2 - Confidentiel` (voir l'encadré de la Partie 3). En mode simulation, il ne s'affiche que si la case **Afficher les conseils de stratégie en mode simulation** est restée cochée (section 3.1, étape 8). Le comportement des conseils de stratégie varie selon la version d'Outlook.
 
 ### Test 5 : Audit
 
@@ -610,8 +623,8 @@ Dans SharePoint, tentez de partager un fichier avec une adresse externe. Le part
 | [2.1] | SIT Medical-RH-Suisse créé et propagé (30 min) | ☐ |
 | [2.2] | Groupe GRP-Confidentiel-Purview créé (mail-enabled) | ☐ |
 | [2.2] | Étiquette 1 - Interne créée | ☐ |
-| [2.2] | Étiquette 2 - Confidentiel créée (chiffrement interne seul + auto-labelling client) | ☐ |
-| [2.2] | Étiquette 3 - Confidentiel-Externe créée (chiffrement, tout utilisateur authentifié, sans auto-labelling) | ☐ |
+| [2.2] | Étiquette 2 - Confidentiel créée (chiffrement interne seul, niveau Propriétaire, 7 jours hors connexion, auto-labelling client) | ☐ |
+| [2.2] | Étiquette 3 - Confidentiel-Externe créée (groupe interne en Propriétaire, tout utilisateur authentifié en Éditeur, 7 jours hors connexion, sans auto-labelling) | ☐ |
 | [2.3] | Les 3 étiquettes publiées (Politique-Labels-[client]) | ☐ |
 | [2.4] | Stratégie Auto-Label-Confidentiel créée et simulée | ☐ |
 | [2.5] | Break-glass RMS configuré (Super User RMS désigné) | ☐ |

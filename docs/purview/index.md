@@ -68,10 +68,10 @@ Ce guide couvre le déploiement et l'exploitation du socle Purview dans le péri
 
 ## 📥 Téléchargements
 
-- [Procédure de déploiement, Word (.docx)]({{ '/downloads/docx/MVC-nLPD_01-Purview_Procedure_v1.3.docx' | relative_url }})
-- [Guide d'exploitation client, Word (.docx)]({{ '/downloads/docx/MVC-nLPD_01-Purview_Exploitation_v1.3.docx' | relative_url }})
-- [Procédure de déploiement, PDF]({{ '/downloads/pdf/MVC-nLPD_01-Purview_Procedure_v1.3.pdf' | relative_url }})
-- [Guide d'exploitation client, PDF]({{ '/downloads/pdf/MVC-nLPD_01-Purview_Exploitation_v1.3.pdf' | relative_url }})
+- [Procédure de déploiement, Word (.docx)]({{ '/downloads/docx/MVC-nLPD_01-Purview_Procedure_v1.4.docx' | relative_url }})
+- [Guide d'exploitation client, Word (.docx)]({{ '/downloads/docx/MVC-nLPD_01-Purview_Exploitation_v1.4.docx' | relative_url }})
+- [Procédure de déploiement, PDF]({{ '/downloads/pdf/MVC-nLPD_01-Purview_Procedure_v1.4.pdf' | relative_url }})
+- [Guide d'exploitation client, PDF]({{ '/downloads/pdf/MVC-nLPD_01-Purview_Exploitation_v1.4.pdf' | relative_url }})
 
 ---
 
