@@ -15,9 +15,9 @@ Quatre guides de déploiement et d'exploitation, précédés d'une étape 0 iden
 - **Microsoft Purview** : classification, étiquetage, DLP Exchange, rétention automatique, break-glass RMS
 - **Entra ID P1** : accès conditionnel, MFA, SSPR, comptes break-glass
 - **Intune + Defender for Business** : conformité des appareils, durcissement ASR
-- **Copilot Governance** : gouvernance Copilot, DSPM for AI, DLP-Protection-Copilot
+- **Copilot Governance** : plan de correction DSPM, DLP pour Microsoft 365 Copilot, audit et conservation des interactions
 
-Chaque guide inclut une procédure de déploiement (consultant / MSP) et un guide d'exploitation (responsable IT client).
+Chaque guide inclut une procédure de déploiement (consultant / MSP). Le guide Purview inclut en plus un guide d'exploitation (responsable IT client).
 
 ## 🇨🇭 Conformité nLPD
 
